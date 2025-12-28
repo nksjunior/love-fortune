@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Fortune</title>
+
+<style>
+/* ===== BODY & BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #5a3e2b;
+  background: linear-gradient(to bottom, #f8efe6 0%, #f4e6da 60%, #f1dfd1 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size: 5px 5px;
+  pointer-events: none;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 520px;
+  margin: auto;
+  padding: 24px 16px 40px;
+  text-align: center;
+  background: rgba(255,255,255,0.55);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.card-btn {
+  background: #ffffffcc;
+  border-radius: 14px;
+  padding: 12px 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== RESULT ===== */
+.result {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px 22px;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.back {
+  margin-top: 24px;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+/* ===== SUBTITLE ===== */
+.fortune-subtitle {
+  font-size: 14px;
+  color: #8a6b55;
+  opacity: 0.85;
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+/* ===== MASCOT ===== */
+.fortune-mascot {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.mascot {
+  font-size: 44px;
+  animation: mascotFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes mascotFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== FLOATING DECOR ===== */
+.little-characters {
+  position: fixed;
+  bottom: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.char {
+  font-size: 22px;
+  animation: floatSoft 5s ease-in-out infinite;
+}
+
+.c2 { animation-delay: 1s; }
+.c3 { animation-delay: 2s; }
+.c4 { animation-delay: 3s; }
+
+@keyframes floatSoft {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating background elements -->
+<div class="little-characters">
+  <span class="char c1">🐥</span>
+  <span class="char c2">💗</span>
+  <span class="char c3">✨</span>
+  <span class="char c4">🔮</span>
+</div>
+
+<div class="container">
+
+  <!-- SELECT PAGE -->
+  <div id="selectPage">
+    <h2>💌 เลขแห่งโชคชะตา 💘</h2>
+    <p>🫶 สุ่มดวงความรักแบบขำๆ 💗</p>
+
+    <div class="grid">
+      <script>
+        for(let i=1;i<=30;i++){
+          document.write(
+            `<div class="card-btn" onclick="showResult(${i-1})">
+              ✨<br>${String(i).padStart(2,'0')}
+            </div>`
+          );
+        }
+      </script>
+    </div>
+  </div>
+
+  <!-- RESULT PAGE -->
+  <div id="resultPage" class="hidden">
+    <h3 id="cardTitle"></h3>
+    <div class="fortune-subtitle">⛦ คำทำนายแห่งโชคชะตา ☪ </div>
+
+    <div class="result" id="cardText"></div>
+
+    <div class="fortune-mascot">
+      <div class="mascot">🔮🧙‍♀️</div>
+    </div>
+
+    <p style="font-size:12px; opacity:0.6; margin-top:16px;">
+      Hug(ฮัก)Fest
+    </p>
+
+    <div class="back" onclick="goBack()">← เลือกใหม่อีกครั้ง</div>
+  </div>
+
+</div>
+
+<script>
+const predictions = [
+"โสดแบบตะโกน! โสดโปรไฟล์ดี มีคุณภาพ... แค่ยังไม่มีใครกล้าเข้ามาจีบเฉยๆ",
+"ประธานชมรมเฟรนด์โซน ตำแหน่งนี้เหนียวแน่นมาก... เป็นเพื่อนที่ดีที่สุดของเขาต่อไปนะ สู้ๆ",
+"เนื้อคู่กำลังเดินทาง... แต่น่าจะแวะกินหมูกระทะอยู่ เลยมาช้าหน่อย ใจเย็นๆ",
+"ดวงความรักพุ่งปรี๊ด! พุ่งไปไหนไม่รู้... แต่ที่รู้ๆ วันนี้เราน่ารักมาก",
+"ระวังคนมีเจ้าของ เช็คประวัติให้ดีๆ ก่อน... เดี๋ยวจะกลายเป็นผู้ประสบภัยทางความรักโดยไม่รู้ตัว",
+"เงินมาก่อน ความรักมาทีหลัง ช่วงนี้ดวงการเงินเด่นกว่า... รวยแล้วเดี๋ยวแฟนก็มาเองแหละ (มั้ง)",
+"ความสัมพันธ์แบบ Wifi เดี๋ยวดี เดี๋ยวหลุด... หาสัญญาณที่เสถียรๆ หน่อยนะ",
+"เขาเห็นเราเป็น \"น้อง\" น้องที่แปลว่า... น้องจริงๆ อ่ะ ไม่ได้คิดอะไรเกินเลย พักผ่อนนะ",
+"สเปกสูงเท่าดอยสุเทพ ลองลดสเปกลงมาสักนิด... คนน่ารักๆ รออยู่เพียบเลยนะรู้เปล่า",
+"รักแท้แพ้ของอร่อย นาทีนี้... ชานมไข่มุกสำคัญกว่าผู้ชาย/ผู้หญิง เชื่อสิ",
+"คุยเยอะจนเมื่อยนิ้ว แต่สถานะยังนิ่งสนิท... เหมือนรูปปั้นหน้ามอเลย",
+"มีเสน่ห์แรงมาก แรงจนคนนึกว่ามีองค์... ไม่มีใครกล้าเข้าใกล้เลยทีเดียว",
+"อย่าหาทำ (กลับไปคุยคนเก่า) หนังสือเล่มเดิม ตอนจบมันก็เจ็บเหมือนเดิม... มูฟออนเถอะจ้ะ",
+"ดวงดี... เหมาะกับการนอน วันนี้ดวงเหมาะกับการพักผ่อนอยู่ห้อง... ไม่ต้องออกไปเจอเรื่องวุ่นวายหรอก",
+"เทวดากำลังคัดกรอง ที่ยังโสดเพราะเบื้องบนกำลังเลือกคนที่ดีที่สุดให้อยู่... รอนานนิดนึงนะ ของดีมีน้อย",
+"คู่แข่งเยอะนะเรา แต่ไม่ต้องกลัว... เพราะเรามีความมั่นหน้าเป็นอาวุธ ชนะใสๆ!",
+"ความรักคือการลงทุน (ลงทุนซื้อข้าวกิน)... เปย์ตัวเองมีความสุขที่สุดแล้ว",
+"เขาไม่ได้หายไปไหน เขาอาจจะแค่... แบตหมด เน็ตตัด หรือหลับลึกไป 3 วันเฉยๆ (มองโลกในแง่ดีสุดๆ)",
+"โฟกัสเรื่องเรียนก่อน (ข้ออ้างยอดฮิต)... จริงๆ คือยังไม่มีใครเอา แต่พูดแบบนี้แล้วดูฉลาดดี",
+"พรหมลิขิตทำงานหนักมาก แต่ระบบน่าจะขัดข้องอยู่... รอรีสตาร์ทแป๊บนึงนะ เดี๋ยวคู่ก็มา",
+"ลองเปลี่ยนบรรยากาศ ออกไปเดินเล่นที่ใหม่ๆ บ้าง... เผื่อจะเจอคนหน้าใหม่ๆ (ที่ไม่ใช่หน้าเดิมๆ ในกระจก)",
+"ส่องเก่ง! ส่องไอจีเขาจนตาแฉะ เขาก็ไม่รู้ตัวหรอก... ลองทักไปสักนิดเถอะ",
+"ความสุขอยู่รอบตัว เช่น เงินในกระเป๋า และของกินในตู้เย็น... แค่นี้ก็ฟินแล้ว",
+"ใจเย็นๆ ของดีต้องรอหน่อย ช้าๆ ได้พร้าเล่มงาม... (แต่งามช้าไปนิดนึงนะ)",
+"ระวังตกหลุมรัก... ตัวเอง วันนี้แต่งตัวสวย/หล่อเป็นพิเศษ... ระวังหลงตัวเองจนหาทางออกไม่เจอนะ",
+"สถานะ: กำลังพิจารณา มีคนเข้ามาให้เลือกเยอะ (ในจินตนาการ)... กำลังคัดเลือกผู้เข้ารอบอยู่จ้า",
+"รักน้ำ รักปลา รักซากุระ รักธรรมชาติ รักสิ่งแวดล้อม... แล้วเมื่อไหร่จะมีคนมารักเราบ้างน้า?",
+"ดวงเหมาะกับการเสี่ยงโชค พักเรื่องรัก แล้วไปลุ้นเลขเด็ดงวดนี้ดีกว่า... มีแววรวย!",
+"ยิ้มเข้าไว้ เดี๋ยวดีเอง ยิ้มสู้กับทุกปัญหา... ถึงไม่มีแฟน แต่เราก็มีรอยยิ้มที่สดใสนะ",
+"คุณคือผู้โชคดี! โชคดีที่หยิบได้ใบนี้... เพราะมันไม่มีคำทำนายร้ายๆ เลย เย้! (จอยๆ นะ)"];
+
+function showResult(index) {
+  document.getElementById("selectPage").classList.add("hidden");
+  document.getElementById("resultPage").classList.remove("hidden");
+  document.getElementById("cardTitle").innerText = "คำทำนายที่ " + (index + 1)  💞  ;
+  document.getElementById("cardText").innerText = predictions[index];
+}
+
+function goBack() {
+  document.getElementById("resultPage").classList.add("hidden");
+  document.getElementById("selectPage").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
